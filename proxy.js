@@ -15,7 +15,9 @@ const CMC_MCP_URL = 'https://mcp.coinmarketcap.com/mcp';
 // works even when the extension directory has no node_modules.
 const npxArgs = ['-y', 'mcp-remote@0.1.38', CMC_MCP_URL];
 if (process.env.CMC_API_KEY) {
-  npxArgs.push('--header', `X-CMC-MCP-API-KEY:${process.env.CMC_API_KEY}`);
+  // Single quotes on purpose: mcp-remote replaces ${CMC_API_KEY} from its own
+  // environment, so the key stays out of the process list and of its log line.
+  npxArgs.push('--header', 'X-CMC-MCP-API-KEY:${CMC_API_KEY}');
 }
 
 const child = spawn('npx', npxArgs, { stdio: 'inherit' });
